@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avtoestetika | Profesionalna nega vozil – Žiri</title>
+  <style>
+    /* =========================================
+       1. BARVNA SHEMA (Črna & Zlata)
+       ========================================= */
+    :root {
+      --bg-dark: #0b0c0e;       /* Globoka črna podlaga */
+      --bg-card: #14161a;       /* Temno sivo-črno ozadje kartic */
+      --accent: #d4af37;        /* Klasična zlata */
+      --accent-hover: #b89428;  /* Temnejša zlata ob kliku/prehodu */
+      --text-main: #f5f5f5;     /* Glavno besedilo */
+      --text-muted: #a3a8b3;    /* Sekundarno besedilo */
+      --border: #262930;        /* Obrobe kartic */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* NAVIGACIJA */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 12, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* SPLOŠNI RAZDELKI */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+
+    /* HERO SEKCIJA */
+    .hero {
+      text-align: center;
+      padding: 6.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08), transparent 60%);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2.2rem;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0c0e; /* Črn tekst na zlatem gumbu za visok kontrast */
+      padding: 0.9rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* GALERIJA */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .gallery-card:hover { border-color: var(--accent); }
+    .gallery-placeholder {
+      height: 210px;
+      background: #1c1f24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-info { padding: 1.2rem; }
+    .gallery-info h3 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--accent); }
+    .gallery-info p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* CENIK */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .price-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .price-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .price {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 1.8rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .price-card ul li {
+      margin-bottom: 0.55rem;
+      padding-left: 1.3rem;
+      position: relative;
+    }
+    .price-card ul li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .price-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 1.8rem;
+    }
+
+    /* OBRAZEC ZA REZERVACIJO */
+    .booking-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* NOGA STRANI */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: #08090a;
+    }
+    footer strong { color: var(--accent); }
+    footer a { color: var(--text-main); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      nav a { margin-left: 0.9rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGACIJA -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">AVTO<span>ESTETIKA</span></div>
+      <nav>
+        <a href="galerija.html">Galerija</a>
+        <a href="#cenik">Cenik</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VSTOPNI DEL -->
+  <div class="hero">
+    <h1>Vrhunska nega in <span>estetika</span> vašega vozila</h1>
+    <p>Natančno čiščenje zunanjosti in notranjosti ter profesionalna obnova žarometov z dolgotrajno zaščito v Žireh.</p>
+    <a href="#rezervacija" class="btn">Rezerviraj termin</a>
+  </div>
+
+  <!-- GALERIJA -->
+  <section id="galerija">
+    <h2>Galerija dela</h2>
+    <p class="section-subtitle">Primeri opravljenih storitev – razlika pred in po obdelavi</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <!-- Ko boš imel slike, zamenjaj div spodaj z: <img src="slike/zarometi.jpg" alt="Obnova žarometov"> -->
+        <div class="gallery-placeholder">[Prostor za sliko: Obnova žarometov Prej/Potem]</div>
+        <div class="gallery-info">
+          <h3>Obnova žarometov</h3>
+          <p>Odstranjevanje oksidacije, brušenje, poliranje in UV zaščita.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-placeholder">[Prostor za sliko: Globinsko čiščenje]</div>
+        <div class="gallery-info">
+          <h3>Globinsko čiščenje notranjosti</h3>
+          <p>Temeljita osvežitev sedežev, preprog in vseh notranjih površin.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-placeholder">[Prostor za sliko: Navaden komplet]</div>
+        <div class="gallery-info">
+          <h3>Kompletna nega vozila</h3>
+          <p>Varno ročno pranje zunanjosti in skrbno urejena kabina.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUKAJ JE GUMB ZA GALERIJO -->
+    <div style="text-align: center; margin-top: 2.5rem;">
+      <a href="galerija.html" class="btn">Poglej celotno galerijo →</a>
+    </div>
+  </section>
+
+  <!-- CENIK -->
+  <section id="cenik">
+    <h2>Cenik storitev</h2>
+
+
+
+
+  </section>
+
+  <!-- CENIK -->
+  <section id="cenik">
+    <h2>Cenik storitev</h2>
+    <p class="section-subtitle">Izberite paket glede na potrebe vašega vozila</p>
+
+    <div class="pricing-grid">
+      <!-- Paket 1 -->
+      <div class="price-card">
+        <div>
+          <h3>Navaden komplet</h3>
+          <div class="price">50 – 60 €</div>
+          <ul>
+            <li>Predpranje in varno ročno pranje</li>
+            <li>Čiščenje platišč in pnevmatik</li>
+            <li>Sesanje notranjosti in prtljažnika</li>
+            <li>Brisanje prahu, plastik in stekel</li>
+          </ul>
+        </div>
+        <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Navaden komplet (50-60 €)')">Izberi paket</a>
+      </div>
+
+      <!-- Paket 2 -->
+      <div class="price-card">
+        <div>
+          <h3>Globinsko čiščenje</h3>
+          <div class="price">150 €+</div>
+          <ul>
+            <li>Kemično/ekstrakcijsko pranje sedežev</li>
+            <li>Globinsko čiščenje talnih oblog in tepihov</li>
+            <li>Detajlno čiščenje zračnikov in plastik</li>
+            <li>Nega površin in čiščenje stekel</li>
+          </ul>
+        </div>
+        <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Globinsko čiščenje (150 €+)')">Izberi paket</a>
+      </div>
+
+      <!-- Paket 3 -->
+      <div class="price-card">
+        <div>
+          <h3>Obnova žarometov</h3>
+          <div class="price">60 € <span>/ par</span></div>
+          <ul>
+            <li>Večstopenjsko mokro brušenje</li>
+            <li>Strojno poliranje do popolne prosojnosti</li>
+            <li>Osnovna UV zaščita pred rumenenjem</li>
+          </ul>
+        </div>
+        <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Obnova žarometov (60 €)')">Izberi paket</a>
+      </div>
+
+      <!-- Paket 4 -->
+      <div class="price-card">
+        <div>
+          <h3>Premium obnova žarometov</h3>
+          <div class="price">100 € <span>/ par</span></div>
+          <ul>
+            <li>Večstopenjsko brušenje in poliranje</li>
+            <li>Dodatna globinska obnova prosojnosti</li>
+            <li>Dolgotrajna vrhunska UV/PPF zaščita</li>
+          </ul>
+        </div>
+        <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Premium obnova žarometov (100 €)')">Izberi paket</a>
+      </div>
+    </div>
+
+    <p class="price-note">* Končna cena je odvisna od velikosti in stanja vozila (npr. enoprostorec, SUV, močnejša umazanija).</p>
+  </section>
+
+  <!-- REZERVACIJA TERMINA -->
+  <section id="rezervacija">
+    <h2>Rezervacija termina</h2>
+    <p class="section-subtitle">Izpolnite spodnji obrazec in v najkrajšem času vam potrdim termin</p>
+
+    <div class="booking-box">
+      <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Tukaj bova vstavila tvoj brezplačni ključ iz web3forms.com -->
+        <input type="hidden" name="access_key" value="TVOJ_WEB3FORMS_KLJUC" />
+        <input type="hidden" name="subject" value="Nova rezervacija termina – Avtoestetika" />
+
+        <div class="form-group">
+          <label for="ime">Ime in priimek *</label>
+          <input type="text" id="ime" name="ime" placeholder="npr. Janez Novak" required />
+        </div>
+
+        <div class="form-group">
+          <label for="kontakt">Telefonska številka ali e-pošta *</label>
+          <input type="text" id="kontakt" name="kontakt" placeholder="npr. 041 123 456" required />
+        </div>
+
+        <div class="form-group">
+          <label for="avto">Znamka, model in letnik vozila *</label>
+          <input type="text" id="avto" name="avto" placeholder="npr. Citroën C4, 2013" required />
+        </div>
+
+        <div class="form-group">
+          <label for="storitev">Želena storitev *</label>
+          <select id="storitev" name="storitev" required>
+            <option value="">-- Izberite storitev --</option>
+            <option value="Navaden komplet (50-60 €)">Navaden komplet (50 – 60 €)</option>
+            <option value="Globinsko čiščenje (150 €+)">Globinsko čiščenje (150 €+)</option>
+            <option value="Obnova žarometov (60 €)">Obnova žarometov (60 €)</option>
+            <option value="Premium obnova žarometov (100 €)">Premium obnova žarometov (100 €)</option>
+            <option value="Kombinacija / po dogovoru">Kombinacija storitev / po dogovoru</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="opombe">Želeni okvirni termin ali dodatne želje</label>
+          <textarea id="opombe" name="opombe" rows="3" placeholder="npr. Popoldne med tednom ali sobota zjutraj..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Pošlji povpraševanje za termin</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NOGA STRANI -->
+  <footer>
+    <p><strong>AVTOESTETIKA</strong> – Žiri</p>
+    <p style="margin-top: 0.5rem;">
+      E-pošta: <a href="mailto:info.avtoestetika@gmail.com">info.avtoestetika@gmail.com</a> | 
+      Tel: <a href="tel:+38600000000">XXX XXX XXX</a>
+    </p>
+  </footer>
+
+  <!-- SKRIPTA ZA SAMODEJNO IZBIRO PAKETA -->
+  <script>
+    function izberiStoritev(nazivStoritve) {
+      const select = document.getElementById('storitev');
+      select.value = nazivStoritve;
+    }
+  </script>
+
+</body>
+</html>
