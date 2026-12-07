@@ -11,7 +11,7 @@
     :root {
       --bg-dark: #0b0c0e;       /* Globoka črna podlaga */
       --bg-card: #14161a;       /* Temno sivo-črno ozadje kartic */
-      --accent: #d4af37;        /* Klasična zlata */
+      --accent: #89CFF0;        /* Klasična zlata */
       --accent-hover: #b89428;  /* Temnejša zlata ob kliku/prehodu */
       --text-main: #f5f5f5;     /* Glavno besedilo */
       --text-muted: #a3a8b3;    /* Sekundarno besedilo */
@@ -26,6 +26,8 @@
       color: var(--text-main);
       line-height: 1.6;
     }
+   
+  
 
     /* NAVIGACIJA */
     header {
@@ -48,7 +50,7 @@
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
+      text-transform: font-size;
     }
     .logo span { color: var(--accent); }
     nav a {
@@ -84,6 +86,13 @@
       padding: 6.5rem 1.5rem;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at top, rgba(212, 175, 55, 0.08), transparent 60%);
+    }
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.60), rgba(0, 0, 0, 0.60)),
+              url('slike/ozadje.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
     .hero h1 {
       font-size: 2.8rem;
@@ -252,14 +261,51 @@
       .hero h1 { font-size: 2rem; }
       nav a { margin-left: 0.9rem; font-size: 0.9rem; }
     }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .logo {
+      display: flex;
+     align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 80px;
+      width: auto;
+      display: block;
+    }
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+.ig-link:hover {
+  color: var(--accent);
+}
   </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
 </head>
+
 <body>
 
   <!-- NAVIGACIJA -->
   <header>
     <div class="nav-container">
-      <div class="logo">AVTO<span>ESTETIKA</span></div>
+      <div class="logo">
+        <img src="slike/logo.jpg" alt="Avtoestetika logo"
+        >Avto<span>Estetika</span>
+      </div>
       <nav>
         <a href="#" class="active">Domov</a>
         <a href="galerija.html">Galerija</a>
@@ -284,7 +330,7 @@
     <div class="gallery-grid">
       <div class="gallery-card">
         <!-- Ko boš imel slike, zamenjaj div spodaj z: <img src="slike/zarometi.jpg" alt="Obnova žarometov"> -->
-        <div class="gallery-placeholder">[Prostor za sliko: Obnova žarometov Prej/Potem]</div>
+        <img src="slike/mazda3-luci-potem.jpg" alt="obnova žarometov">  
         <div class="gallery-info">
           <h3>Obnova žarometov</h3>
           <p>Odstranjevanje oksidacije, brušenje, poliranje in UV zaščita.</p>
@@ -292,36 +338,31 @@
       </div>
 
       <div class="gallery-card">
-        <div class="gallery-placeholder">[Prostor za sliko: Globinsko čiščenje]</div>
+        <img src="slike/notranjost-c4.jpg" alt="globinsko čiščenje">
         <div class="gallery-info">
           <h3>Globinsko čiščenje notranjosti</h3>
           <p>Temeljita osvežitev sedežev, preprog in vseh notranjih površin.</p>
         </div>
       </div>
 
-      <div class="gallery-card">
-        <div class="gallery-placeholder">[Prostor za sliko: Navaden komplet]</div>
+      <div class="gallery-card"> 
+      
+        <img src="slike/rocno-pranje-c5.jpg" alt="kompletna nega vozila">
         <div class="gallery-info">
           <h3>Kompletna nega vozila</h3>
           <p>Varno ročno pranje zunanjosti in skrbno urejena kabina.</p>
         </div>
+      
       </div>
     </div>
 
     <!-- TUKAJ JE GUMB ZA GALERIJO -->
     <div style="text-align: center; margin-top: 2.5rem;">
-      <a href="galerija.html" class="btn">Poglej celotno galerijo →</a>
+      <a href="galerija.html" class="btn">Poglej celotno galerijo →
+      </a>
     </div>
   </section>
 
-  <!-- CENIK -->
-  <section id="cenik">
-    <h2>Cenik storitev</h2>
-
-
-
-
-  </section>
 
   <!-- CENIK -->
   <section id="cenik">
@@ -368,24 +409,12 @@
             <li>Večstopenjsko mokro brušenje</li>
             <li>Strojno poliranje do popolne prosojnosti</li>
             <li>Osnovna UV zaščita pred rumenenjem</li>
+            <li>Po dogovru se lahko namesti tudi 5 ali 12 letna PPF zaščitna folija </li>
           </ul>
         </div>
         <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Obnova žarometov (60 €)')">Izberi paket</a>
       </div>
 
-      <!-- Paket 4 -->
-      <div class="price-card">
-        <div>
-          <h3>Premium obnova žarometov</h3>
-          <div class="price">100 € <span>/ par</span></div>
-          <ul>
-            <li>Večstopenjsko brušenje in poliranje</li>
-            <li>Dodatna globinska obnova prosojnosti</li>
-            <li>Dolgotrajna vrhunska UV/PPF zaščita</li>
-          </ul>
-        </div>
-        <a href="#rezervacija" class="btn" style="text-align:center;" onclick="izberiStoritev('Premium obnova žarometov (100 €)')">Izberi paket</a>
-      </div>
     </div>
 
     <p class="price-note">* Končna cena je odvisna od velikosti in stanja vozila (npr. enoprostorec, SUV, močnejša umazanija).</p>
@@ -424,7 +453,7 @@
             <option value="Navaden komplet (50-60 €)">Navaden komplet (50 – 60 €)</option>
             <option value="Globinsko čiščenje (150 €+)">Globinsko čiščenje (150 €+)</option>
             <option value="Obnova žarometov (60 €)">Obnova žarometov (60 €)</option>
-            <option value="Premium obnova žarometov (100 €)">Premium obnova žarometov (100 €)</option>
+          
             <option value="Kombinacija / po dogovoru">Kombinacija storitev / po dogovoru</option>
           </select>
         </div>
@@ -441,12 +470,22 @@
 
   <!-- NOGA STRANI -->
   <footer>
-    <p><strong>AVTOESTETIKA</strong> – Žiri</p>
+    <p><strong>AvtoEstetika</strong> – Žiri</p>
     <p style="margin-top: 0.5rem;">
       Delovni čas: Po dogovru |
       E-pošta: <a href="mailto:info.avtoestetika@gmail.com">info.avtoestetika@gmail.com</a> | 
-      Tel: <a href="tel:+38600000000">XXX XXX XXX</a> 
-    
+      Tel: <a href="tel:+38600000000">041 272 756</a> 
+    <footer>
+  <p>&copy; 2026 Avto Estetika. Vse pravice pridržane.</p>
+  <a href="https://www.instagram.com/avto.estetik/" target="_blank" rel="noopener" class="ig-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span>@avto_estetika</span>
+  </a>
+</footer>
     </p>
   </footer>
 
@@ -457,6 +496,9 @@
       select.value = nazivStoritve;
     }
   </script>
-
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script>
+  const lightbox = GLightbox({ selector: '.glightbox' });
+</script>
 </body>
 </html>

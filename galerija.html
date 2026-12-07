@@ -8,7 +8,7 @@
     :root {
       --bg-dark: #0b0c0e;
       --bg-card: #14161a;
-      --accent: #d4af37;
+      --accent: #89CFF0;
       --accent-hover: #b89428;
       --text-main: #f5f5f5;
       --text-muted: #a3a8b3;
@@ -43,7 +43,7 @@
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 1.5px;
-      text-transform: uppercase;
+      text-transform: font-size;
       text-decoration: none;
       color: var(--text-main);
     }
@@ -102,7 +102,11 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      gap: 25px;
+     align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+     
     }
     .gallery-card {
       background: var(--bg-card);
@@ -119,14 +123,14 @@
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.9rem;  
       text-align: center;
       padding: 1rem;
       border-bottom: 1px solid var(--border);
     }
     .gallery-card img {
       width: 100%;
-      height: 230px;
+      height: 220px;
       object-fit: cover;
       display: block;
     }
@@ -175,13 +179,44 @@
       h1 { font-size: 1.85rem; }
       nav a { margin-left: 0.9rem; font-size: 0.9rem; }
     }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+  /* tukaj naj ostanejo tvoje obstoječe nastavitve za pisavo in barvo */
+    }
+
+    .logo img {
+      height: 80px;
+     width: auto;
+      display: block;
+    }
+ 
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+    .ig-link:hover {
+    color: var(--accent);
+    }
   </style>
 </head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
 <body>
 
   <header>
     <div class="nav-container">
-      <a href="index.html" class="logo">AVTO<span>ESTETIKA</span></a>
+      <a href="index.html" class="logo">
+        <img src="slike/logo.jpg" alt="Avto estetika logo"
+        >Avto<span>Estetika</span></a>
       <nav>
         <a href="index.html">Domov</a>
         <a href="galerija.html" class="active">Galerija</a>
@@ -202,43 +237,39 @@
       <button class="filter-btn" onclick="filtriraj('zunanjost', this)">Zunanja nega</button>
     </div>
 
-    <div class="gallery-grid" id="galerijaMreza">
-      <div class="gallery-card" data-kategorija="zarometi">
-        <div class="gallery-placeholder">[Slika: Obnova žarometov Prej / Potem]</div>
-        <div class="gallery-info">
-          <span class="tag">Obnova žarometov</span>
-          <h3>Brušenje, poliranje in UV zaščita</h3>
-          <p>Odstranjena porumenelost in oksidacija ter povrnjena polna svetilnost.</p>
-        </div>
+    <div class="gallery-grid">
+      <!-- slike luci -->
+      <div class="gallery-card" data-category="zarometi">
+        <a href="slike/mazda3 luci prej.jpg" class="glightbox" data-gallery="avtoestetika">
+          <img src="slike/mazda3 luci prej.jpg" alt="Obnova žarometov" loading="lazy">
+        </a>
       </div>
+      <div class="gallery-card" data-category="zarometi">
+        <a href="slike/mazda3-luci-potem.jpg" class="glightbox" data-gallery="avtoestetika">
+          <img src="slike/mazda3-luci-potem.jpg" alt="obnova žarometov" loading="lazy">
+        </a>
+          
+      </div>
+      <!-- slike notranjosti -->
+      <div class="gallery-card" data-category="notranjost">
+       <a href="slike/audi-a1-noteranjost.jpg" class="glightbox" data-gallery="avtoestetika">
+        <img src="slike/audi-a1-noteranjost.jpg" alt="Notranjost" loading="lazy">
+       </a>
 
-      <div class="gallery-card" data-kategorija="notranjost">
-        <div class="gallery-placeholder">[Slika: Globinsko čiščenje sedežev]</div>
-        <div class="gallery-info">
-          <span class="tag">Globinsko čiščenje</span>
-          <h3>Ekstrakcijsko pranje sedežev</h3>
-          <p>Odstranjeni trdovratni madeži, neprijetne vonjave in globinska umazanija.</p>
-        </div>
       </div>
+        <!--slike zunajosti-->
+      <div class="gallery-card" data-category="zunanjost">
+        <a href="slike/audi-a1-zunanjost.jpg" class="glightbox" data-gallery="avtoestetika">
+          <img src="slike/audi-a1-zunanjost.jpg" alt="zunanjost" loading="lazy">
+        </a>
 
-      <div class="gallery-card" data-kategorija="zunanjost">
-        <div class="gallery-placeholder">[Slika: Navaden komplet zunanjost]</div>
-        <div class="gallery-info">
-          <span class="tag">Zunanja nega</span>
-          <h3>Varno ročno pranje in nega platišč</h3>
-          <p>Temeljito predpranje, pranje brez prask in zaščita pnevmatik.</p>
-        </div>
       </div>
+    </div> <!-- tukaj se gallery-grid zapre šele na samem koncu vseh slik -->
+          
+        
+    
 
-      <div class="gallery-card" data-kategorija="zarometi">
-        <div class="gallery-placeholder">[Slika: Premium obnova žarometov]</div>
-        <div class="gallery-info">
-          <span class="tag">Premium obnova žarometov</span>
-          <h3>Večstopenjska obnova + dolgotrajna zaščita</h3>
-          <p>Maksimalna prosojnost stekla z vrhunsko zaščito pred ponovnim staranjem.</p>
-        </div>
-      </div>
-    </div>
+   
 
     <div class="cta-bottom">
       <a href="index.html#rezervacija" class="btn">Rezerviraj svoj termin →</a>
@@ -248,9 +279,21 @@
   <footer>
     <p><strong>AVTOESTETIKA</strong> – Žiri</p>
     <p style="margin-top: 0.5rem;">
+      Delovni čas: Po dogovru |
       E-pošta: <a href="mailto:info.avtoestetika@gmail.com">info.avtoestetika@gmail.com</a> | 
-      Tel: <a href="tel:+38600000000">XXX XXX XXX</a>
+      Tel: <a href="tel:+38600000000">041 272 756</a>
     </p>
+    <footer>
+  <p>&copy; 2026 Avto Estetika. Vse pravice pridržane.</p>
+  <a href="https://www.instagram.com/avto.estetik/" target="_blank" rel="noopener" class="ig-link">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span>@avto_estetika</span>
+  </a>
+</footer>
   </footer>
 
   <script>
@@ -267,6 +310,25 @@
       });
     }
   </script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script>
+  const lightbox = GLightbox({ selector: '.glightbox' });
+
+  function filtriraj(kategorija, gumb) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    gumb.classList.add('active');
+
+    document.querySelectorAll('.gallery-card').forEach(kartica => {
+      if (kategorija === 'vse' || kartica.getAttribute('data-category') === kategorija) {
+        kartica.style.display = 'block';
+      } else {
+        kartica.style.display = 'none';
+      }
+    });
+  }
+</script>
+
 
 </body>
+
 </html>
